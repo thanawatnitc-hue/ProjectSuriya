@@ -1,0 +1,217 @@
+/* =========================================
+   🏢 CSS Framework: CivicConnect Official/Formal Theme
+   (เน้นความเป็นทางการ สะอาดตา อ่านง่าย สำหรับองค์กร)
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #1e3a8a;        /* สีหลัก: น้ำเงินกรมท่า (ทางการ) */
+    --primary-hover: #1e40af;  
+    --secondary: #3b82f6;      /* สีรอง: ฟ้าสว่าง */
+    --danger: #dc2626;         /* สีแดง (แจ้งเตือน/ยกเลิก) */
+    --success: #16a34a;        /* สีเขียว (สำเร็จ) */
+    --warning: #d97706;        /* สีส้ม (รอดำเนินการ) */
+    
+    --bg-main: #f1f5f9;        /* สีพื้นหลังเว็บ (เทาอ่อนสบายตา) */
+    --bg-card: #ffffff;        /* สีพื้นหลังกล่อง (ขาว) */
+    
+    --text-main: #0f172a;      /* สีตัวอักษรหลัก (ดำ) */
+    --text-muted: #64748b;     /* สีตัวอักษรรอง (เทา) */
+    
+    --border-light: #e2e8f0;   /* สีเส้นขอบอ่อน */
+    --border-focus: #bfdbfe;   /* สีขอบตอนพิมพ์ข้อความ */
+}
+
+/* =========================================
+   1. Base Styles (ตั้งค่าเริ่มต้น)
+   ========================================= */
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Prompt', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* Scrollbar มาตรฐาน */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* =========================================
+   2. Typography & Navbar (ข้อความและแถบนำทาง)
+   ========================================= */
+.navbar, .header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 5%; 
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-light);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky; top: 0; z-index: 100;
+}
+
+.logo { 
+    font-size: 1.4rem; font-weight: 700; color: var(--primary); 
+    text-decoration: none; letter-spacing: 0.5px;
+}
+
+.back-btn { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; transition: 0.2s; }
+.back-btn:hover { color: var(--primary); }
+
+h1, h2, h3 { color: var(--text-main); font-weight: 600; }
+
+.page-title {
+    font-size: 1.8rem; margin-bottom: 5px; color: var(--primary);
+}
+.page-subtitle { color: var(--text-muted); font-weight: 400; margin-bottom: 30px; font-size: 1rem; }
+
+/* =========================================
+   3. Containers (กล่องคอนเทนเนอร์)
+   ========================================= */
+.container, .login-card, .track-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 8px; /* ปรับมุมให้โค้งน้อยลง ดูเป็นทางการ */
+    padding: 40px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =========================================
+   4. Forms & Inputs (ช่องกรอกข้อมูล)
+   ========================================= */
+.form-group { margin-bottom: 20px; }
+.form-label, label { 
+    display: block; font-weight: 500; margin-bottom: 8px; 
+    color: var(--text-main); font-size: 0.95rem; 
+}
+
+input[type="text"], input[type="tel"], input[type="password"], select, textarea, input[type="file"] {
+    width: 100%; padding: 12px 15px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    color: var(--text-main);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+select { cursor: pointer; color: var(--text-main); }
+
+/* Focus State มาตรฐาน */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px var(--border-focus);
+}
+
+textarea { resize: vertical; }
+
+.row { display: flex; gap: 20px; }
+.col { flex: 1; }
+@media (max-width: 500px) { .row { flex-direction: column; gap: 0; } }
+
+/* =========================================
+   5. Buttons (ปุ่มกดทางการ)
+   ========================================= */
+button, .btn-submit, .btn-action {
+    display: inline-block; width: 100%; padding: 12px 20px;
+    background-color: var(--primary);
+    color: white; border: none; border-radius: 6px;
+    font-size: 1rem; font-weight: 500; cursor: pointer;
+    text-align: center; text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+button:hover, .btn-submit:hover, .btn-action:hover {
+    background-color: var(--primary-hover);
+}
+
+button:disabled { background-color: #94a3b8; cursor: not-allowed; }
+
+.btn-logout {
+    background-color: #f8fafc; color: var(--danger); 
+    border: 1px solid #fecaca; width: auto; padding: 8px 16px; font-size: 0.9rem;
+}
+.btn-logout:hover { background-color: #fef2f2; }
+
+.btn-view { background-color: #f1f5f9; color: var(--text-main); border: 1px solid var(--border-light); }
+.btn-view:hover { background-color: #e2e8f0; }
+
+/* =========================================
+   6. Split-Screen Layout (เฉพาะหน้า Report)
+   ========================================= */
+.page-wrapper { display: flex; height: 100vh; overflow: hidden; background: var(--bg-card); }
+
+.form-panel {
+    flex: 1; max-width: 550px; height: 100%; overflow-y: auto; padding: 40px 50px;
+    background: #ffffff;
+    border-right: 1px solid var(--border-light); z-index: 10;
+}
+
+.map-panel { flex: 1.5; position: relative; height: 100%; background: #e2e8f0; }
+#map { height: 100%; width: 100%; z-index: 1; }
+
+.map-overlay-card {
+    position: absolute; bottom: 30px; right: 30px; padding: 12px 20px;
+    background: #ffffff; border: 1px solid var(--border-light); border-radius: 8px;
+    color: var(--text-main); z-index: 5; pointer-events: none;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.pulse {
+    width: 10px; height: 10px; background: var(--danger); border-radius: 50%;
+    animation: pulse-animation 2s infinite;
+}
+@keyframes pulse-animation { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.2); } 100% { opacity: 1; transform: scale(1); } }
+
+/* =========================================
+   7. Dashboard & Tables (หน้า Admin)
+   ========================================= */
+.stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px; margin-bottom: 30px;
+}
+.stat-card {
+    background: var(--bg-card); border: 1px solid var(--border-light);
+    border-radius: 8px; padding: 25px; text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.stat-num { font-size: 2.2rem; font-weight: 700; margin: 5px 0; }
+
+.text-warning { color: var(--warning); }
+.text-info { color: var(--secondary); }
+.text-success { color: var(--success); }
+.text-primary { color: var(--primary); }
+
+.filters { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
+.search-box { width: 100%; max-width: 350px; }
+
+.table-wrapper {
+    background: var(--bg-card); border-radius: 8px;
+    border: 1px solid var(--border-light); overflow-x: auto;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+th, td { padding: 16px 20px; border-bottom: 1px solid var(--border-light); color: var(--text-main); }
+th { background-color: #f8fafc; color: var(--text-muted); font-weight: 600; }
+tr:hover { background-color: #f8fafc; }
+.action-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* =========================================
+   8. Responsive (หน้าจอมือถือ)
+   ========================================= */
+@media (max-width: 768px) {
+    .page-wrapper { flex-direction: column; overflow: auto; height: auto; }
+    .form-panel, .map-panel { max-width: 100%; height: auto; flex: none; }
+    #map { min-height: 400px; margin-top: 0; }
+    .container, .login-card { padding: 25px 20px; margin: 20px 10px; }
+}

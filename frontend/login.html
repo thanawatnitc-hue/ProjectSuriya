@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบเจ้าหน้าที่ - CivicConnect</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+    <div class="container" style="max-width: 400px; margin-top: 10vh;">
+        <h2 style="text-align: center; color: var(--primary);">🔒 ระบบเจ้าหน้าที่</h2>
+        <p style="text-align: center; color: #64748b; margin-bottom: 25px;">กรุณาเข้าสู่ระบบเพื่อจัดการเรื่องร้องเรียน</p>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label>ชื่อผู้ใช้งาน (Username)</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="form-group">
+                <label>รหัสผ่าน (Password)</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit" class="btn-submit" id="loginBtn">เข้าสู่ระบบ</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 25px;">
+            <a href="index.html" style="color: #94a3b8; text-decoration: none; font-size: 0.9rem;">← กลับหน้าแรกสำหรับประชาชน</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/config.js"></script>
+    
+    <script src="assets/js/login.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicConnect - แพลตฟอร์มแจ้งปัญหาอัจฉริยะ</title>
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <div class="form-panel">
+            <header class="header">
+                <a href="index.html" class="logo">CivicConnect</a>
+                <a href="index.html" class="back-btn">← ยกเลิกและกลับหน้าแรก</a>
+            </header>
+
+            <h1 class="page-title">แจ้งเรื่องร้องเรียน</h1>
+            <p class="page-subtitle">พบปัญหา? แจ้งให้เราทราบทันทีเพื่อการแก้ไขที่รวดเร็ว</p>
+
+            <form id="complaintForm">
+                <div class="row">
+                    <div class="form-group col">
+                        <label class="form-label">ชื่อ-นามสกุลของคุณ *</label>
+                        <input type="text" id="reporter_name" placeholder="ระบุเพื่อเจ้าหน้าที่ติดต่อกลับ" required>
+                    </div>
+                    <div class="form-group col">
+                        <label class="form-label">เบอร์โทรศัพท์</label>
+                        <input type="tel" id="reporter_phone" placeholder="08X-XXX-XXXX">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">ประเภทปัญหา *</label>
+                    <select id="category_id" required>
+                        <option value="">-- กรุณาเลือก --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">หัวข้อปัญหา *</label>
+                    <input type="text" id="title" placeholder="เช่น ท่อแตก, ไฟฟ้าดับ, ขยะตกค้าง" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">รายละเอียด</label>
+                    <textarea id="description" rows="3" placeholder="อธิบายสถานการณ์เพิ่มเติม (ถ้ามี)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">สถานที่เกิดเหตุ *</label>
+                    <input type="text" id="location_text" placeholder="ระบุซอย/จุดสังเกต หรือเลื่อนหมุดในแผนที่" required>
+                </div>
+
+                <input type="hidden" id="latitude">
+                <input type="hidden" id="longitude">
+
+                <div class="form-group">
+                    <label class="form-label">หลักฐานรูปภาพ</label>
+                    <input type="file" id="evidence_image" accept="image/*">
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">ส่งเรื่องร้องเรียนอัจฉริยะ</button>
+            </form>
+        </div>
+
+        <div class="map-panel">
+            <div id="map"></div>
+            <div class="map-overlay-card">
+                <div class="pulse"></div>
+                <p style="font-size: 0.9rem;">ลากหมุดแผนที่ เพื่อระบุพิกัดที่แม่นยำ</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/report.js"></script>
+
+</body>
+</html>

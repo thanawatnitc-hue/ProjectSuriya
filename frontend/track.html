@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดตามสถานะ - CivicConnect</title>
+    
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">CivicConnect</a>
+        <a href="index.html" class="back-btn">← กลับหน้าแรก</a>
+    </header>
+
+    <div class="container" style="max-width: 700px; margin-top: 40px;">
+        <h2 class="page-title" style="text-align: center;">🔍 ติดตามสถานะเรื่องร้องเรียน</h2>
+        <p class="page-subtitle" style="text-align: center;">กรอกรหัส Tracking ID เพื่อตรวจสอบความคืบหน้าการดำเนินงาน</p>
+
+        <div class="row" style="margin-bottom: 30px;">
+            <div class="col" style="flex: 3;">
+                <input type="text" id="trackingInput" placeholder="กรอกรหัสอ้างอิง เช่น TKT-123456" onkeypress="handleKeyPress(event)" style="text-transform: uppercase;">
+            </div>
+            <div class="col" style="flex: 1;">
+                <button onclick="trackComplaint()" class="btn-submit" style="margin-top: 0;">ค้นหาข้อมูล</button>
+            </div>
+        </div>
+
+        <div id="resultArea"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/track.js"></script>
+
+</body>
+</html>

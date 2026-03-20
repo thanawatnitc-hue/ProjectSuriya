@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: civic_mysql
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: root          
+    ports:
+      - "8700:3306"                      
+    volumes:
+      - mysql_data_civic:/var/lib/mysql 
+    networks:
+      - civic_network
+    restart: always
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: civic_phpmyadmin
+    environment:
+      PMA_HOST: db                      
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: root
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "8701:80"                       
+    depends_on:
+      - db                            
+    networks:
+      - civic_network
+    restart: always
+
+networks:
+  civic_network:
+    driver: bridge
+
+volumes:
+  mysql_data_civic:
+    driver: local
